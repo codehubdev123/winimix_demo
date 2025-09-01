@@ -22,6 +22,8 @@ const Navbar = () => {
       id: "electronics",
       name: "Electronics",
       icon: "📱",
+      image:
+        "https://images.unsplash.com/photo-1468495244123-6c6c332eeece?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
       subcategories: [
         { name: "Smartphones", href: "#" },
         { name: "Laptops", href: "#" },
@@ -35,6 +37,8 @@ const Navbar = () => {
       id: "fashion",
       name: "Fashion",
       icon: "👕",
+      image:
+        "https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
       subcategories: [
         { name: "Men's Clothing", href: "#" },
         { name: "Women's Clothing", href: "#" },
@@ -48,6 +52,8 @@ const Navbar = () => {
       id: "home",
       name: "Home & Kitchen",
       icon: "🏠",
+      image:
+        "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
       subcategories: [
         { name: "Furniture", href: "#" },
         { name: "Decor", href: "#" },
@@ -71,9 +77,9 @@ const Navbar = () => {
   return (
     <>
       {/* Top Announcement Bar */}
-      <div className="bg-amber-700 text-white text-sm py-2 px-4 text-center">
-        <p>Free shipping on orders over $50! 🚚</p>
-      </div>
+      {/* <div className="bg-amber-700 text-white text-sm py-2 px-4 text-center"> */}
+      {/*   <p>Free shipping on orders over $50! 🚚</p> */}
+      {/* </div> */}
 
       {/* Main Navbar */}
       <nav
@@ -83,8 +89,9 @@ const Navbar = () => {
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
             <div className="flex-shrink-0 flex items-center">
-              <Link href="/" className="text-2xl font-bold text-amber-700">
-                Shop<span className="text-gray-900">Ease</span>
+              <Link href="/" className="text-2xl font-bold text-black">
+                {/* Winimix */}
+                Wini<span className="text-amber-700">Mix</span>
               </Link>
             </div>
 
@@ -98,7 +105,7 @@ const Navbar = () => {
                   onMouseEnter={() => setActiveMegaMenu(category.id)}
                   onMouseLeave={() => setActiveMegaMenu(null)}
                 >
-                  <button className="text-gray-700 hover:text-amber-700 px-3 py-2 text-sm font-medium transition-colors duration-200 flex items-center">
+                  <button className="text-black hover:text-amber-700 px-3 py-2 text-sm font-medium transition-colors duration-200 flex items-center">
                     <span className="mr-1 rtl:mr-0 rtl:ml-1">
                       {category.icon}
                     </span>
@@ -122,68 +129,82 @@ const Navbar = () => {
                   {/* Mega Menu */}
                   {activeMegaMenu === category.id && (
                     <div
-                      className="absolute left-0 rtl:left-auto rtl:right-0 mt-0 w-96 bg-white rounded-b-md shadow-lg overflow-hidden z-50 border border-gray-200 border-t-0"
+                      className="absolute left-0 rtl:left-auto rtl:right-0 mt-0 w-[600px] bg-white rounded-b-md shadow-lg overflow-hidden z-50 border border-amber-200 border-t-0"
                       onMouseEnter={() => setActiveMegaMenu(category.id)}
                       onMouseLeave={() => setActiveMegaMenu(null)}
                     >
-                      <div className="p-4">
-                        <div className="grid grid-cols-2 gap-4">
-                          <div>
-                            <h3 className="text-sm font-semibold text-gray-900 mb-2 uppercase tracking-wide">
-                              Categories
-                            </h3>
-                            <ul className="space-y-2">
-                              {category.subcategories.map((sub) => (
-                                <li key={sub.name}>
-                                  <a
-                                    href={sub.href}
-                                    className="text-gray-600 hover:text-amber-700 text-sm block py-1 transition-colors duration-200"
-                                  >
-                                    {sub.name}
-                                  </a>
-                                </li>
-                              ))}
-                            </ul>
+                      <div className="p-5 grid grid-cols-3 gap-6">
+                        <div className="col-span-2">
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <h3 className="text-sm font-semibold text-gray-900 mb-3 uppercase tracking-wide">
+                                Categories
+                              </h3>
+                              <ul className="space-y-2">
+                                {category.subcategories.map((sub) => (
+                                  <li key={sub.name}>
+                                    <a
+                                      href={sub.href}
+                                      className="text-gray-600 hover:text-amber-700 text-sm block py-1 transition-colors duration-200"
+                                    >
+                                      {sub.name}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                            <div>
+                              <h3 className="text-sm font-semibold text-gray-900 mb-3 uppercase tracking-wide">
+                                Popular Brands
+                              </h3>
+                              <ul className="space-y-2">
+                                {category.brands.map((brand) => (
+                                  <li key={brand}>
+                                    <a
+                                      href="#"
+                                      className="text-gray-600 hover:text-amber-700 text-sm block py-1 transition-colors duration-200"
+                                    >
+                                      {brand}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
                           </div>
-                          <div>
-                            <h3 className="text-sm font-semibold text-gray-900 mb-2 uppercase tracking-wide">
-                              Popular Brands
-                            </h3>
-                            <ul className="space-y-2">
-                              {category.brands.map((brand) => (
-                                <li key={brand}>
-                                  <a
-                                    href="#"
-                                    className="text-gray-600 hover:text-amber-700 text-sm block py-1 transition-colors duration-200"
-                                  >
-                                    {brand}
-                                  </a>
-                                </li>
-                              ))}
-                            </ul>
+                          <div className="mt-4 pt-4 border-t border-gray-100">
+                            <a
+                              href="#"
+                              className="text-amber-700 hover:text-amber-800 text-sm font-medium flex items-center"
+                            >
+                              View all {category.name}
+                              <svg
+                                className="ml-1 rtl:ml-0 rtl:mr-1 w-4 h-4"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth="2"
+                                  d="M9 5l7 7-7 7"
+                                ></path>
+                              </svg>
+                            </a>
                           </div>
                         </div>
-                        <div className="mt-4 pt-4 border-t border-gray-100">
-                          <a
-                            href="#"
-                            className="text-amber-700 hover:text-amber-800 text-sm font-medium flex items-center"
-                          >
-                            View all {category.name}
-                            <svg
-                              className="ml-1 rtl:ml-0 rtl:mr-1 w-4 h-4"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth="2"
-                                d="M9 5l7 7-7 7"
-                              ></path>
-                            </svg>
-                          </a>
+                        <div>
+                          <div className="rounded-lg overflow-hidden h-40">
+                            <img
+                              src={category.image}
+                              alt={category.name}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <p className="text-xs text-gray-500 mt-2">
+                            Shop the latest {category.name} collection
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -194,13 +215,13 @@ const Navbar = () => {
               {/* Regular Navigation Items */}
               <a
                 href="#"
-                className="text-gray-700 hover:text-amber-700 px-3 py-2 text-sm font-medium transition-colors duration-200"
+                className="text-black hover:text-amber-700 px-3 py-2 text-sm font-medium transition-colors duration-200"
               >
                 Deals
               </a>
               <a
                 href="#"
-                className="text-gray-700 hover:text-amber-700 px-3 py-2 text-sm font-medium transition-colors duration-200"
+                className="text-black hover:text-amber-700 px-3 py-2 text-sm font-medium transition-colors duration-200"
               >
                 New Arrivals
               </a>
@@ -211,7 +232,7 @@ const Navbar = () => {
               {/* Search Button */}
               <button
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
-                className="p-2 text-gray-700 hover:text-amber-700 transition-colors duration-200"
+                className="p-2 text-black hover:text-amber-700 transition-colors duration-200"
                 aria-label="Search"
               >
                 <svg
@@ -233,7 +254,7 @@ const Navbar = () => {
               {/* Cart */}
               <a
                 href="#"
-                className="p-2 text-gray-700 hover:text-amber-700 relative transition-colors duration-200"
+                className="p-2 text-black hover:text-amber-700 relative transition-colors duration-200"
               >
                 <svg
                   className="w-5 h-5"
@@ -249,7 +270,7 @@ const Navbar = () => {
                     d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
                   ></path>
                 </svg>
-                <span className="absolute -top-1 -right-1 bg-amber-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 bg-white text-amber-700 text-xs rounded-full h-5 w-5 flex items-center justify-center">
                   3
                 </span>
               </a>
@@ -258,7 +279,7 @@ const Navbar = () => {
               <div className="relative">
                 <button
                   onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
-                  className="p-2 text-gray-700 hover:text-amber-700 transition-colors duration-200 flex items-center"
+                  className="p-2 text-black hover:text-amber-700 transition-colors duration-200 flex items-center"
                   aria-label="User account"
                 >
                   <svg
@@ -293,12 +314,12 @@ const Navbar = () => {
 
                 {/* User Dropdown Menu */}
                 {isUserDropdownOpen && (
-                  <div className="absolute right-0 rtl:right-auto rtl:left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 border border-gray-200">
+                  <div className="absolute right-0 rtl:right-auto rtl:left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 border border-amber-200">
                     {userMenuItems.map((item) => (
                       <a
                         key={item.label}
                         href={item.href}
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-amber-50 hover:text-amber-700 transition-colors duration-200"
+                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-amber-200 hover:text-amber-700 transition-colors duration-200"
                       >
                         {item.label}
                       </a>
@@ -310,7 +331,7 @@ const Navbar = () => {
               {/* Mobile menu button */}
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden p-2 text-gray-700 hover:text-amber-700 transition-colors duration-200"
+                className="md:hidden p-2 text-black hover:text-amber-200 transition-colors duration-200"
                 aria-label="Open menu"
               >
                 <svg
@@ -338,9 +359,9 @@ const Navbar = () => {
                 <input
                   type="text"
                   placeholder="Search for products..."
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                  className="w-full px-10 py-2 border border-amber-300 rounded-lg focus:none  focus:ring-amber-500 focus:border-amber-500"
                 />
-                <button className="absolute right-0 rtl:right-auto rtl:left-0 top-0 h-full px-4 text-gray-500 hover:text-amber-700">
+                <button className="absolute right-0 rtl:right-auto rtl:left-0 top-0 h-full px-4 text-amber-500 hover:text-amber-700">
                   <svg
                     className="w-5 h-5"
                     fill="none"
@@ -363,7 +384,7 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden bg-white border-t border-gray-200">
+          <div className="md:hidden bg-amber-800 border-t border-amber-700">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {categories.map((category) => (
                 <div key={category.id} className="relative">
@@ -373,7 +394,7 @@ const Navbar = () => {
                         activeMegaMenu === category.id ? null : category.id,
                       )
                     }
-                    className="w-full text-left px-3 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-700 rounded-md text-base font-medium flex items-center justify-between"
+                    className="w-full text-left px-3 py-2 text-black hover:bg-amber-700 hover:text-amber-100 rounded-md text-base font-medium flex items-center justify-between"
                   >
                     <div className="flex items-center">
                       <span className="mr-2">{category.icon}</span>
@@ -397,26 +418,26 @@ const Navbar = () => {
 
                   {activeMegaMenu === category.id && (
                     <div className="pl-4 mt-1 space-y-1">
-                      <h4 className="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                      <h4 className="px-3 py-1 text-xs font-semibold text-amber-200 uppercase tracking-wider">
                         Categories
                       </h4>
                       {category.subcategories.map((sub) => (
                         <a
                           key={sub.name}
                           href={sub.href}
-                          className="block px-3 py-2 text-gray-600 hover:bg-amber-50 hover:text-amber-700 rounded-md text-sm"
+                          className="block px-3 py-2 text-amber-100 hover:bg-amber-700 hover:text-white rounded-md text-sm"
                         >
                           {sub.name}
                         </a>
                       ))}
-                      <h4 className="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider mt-2">
+                      <h4 className="px-3 py-1 text-xs font-semibold text-amber-200 uppercase tracking-wider mt-2">
                         Brands
                       </h4>
                       {category.brands.map((brand) => (
                         <a
                           key={brand}
                           href="#"
-                          className="block px-3 py-2 text-gray-600 hover:bg-amber-50 hover:text-amber-700 rounded-md text-sm"
+                          className="block px-3 py-2 text-amber-100 hover:bg-amber-700 hover:text-white rounded-md text-sm"
                         >
                           {brand}
                         </a>
@@ -428,13 +449,13 @@ const Navbar = () => {
 
               <a
                 href="#"
-                className="block px-3 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-700 rounded-md text-base font-medium"
+                className="block px-3 py-2 text-white hover:bg-amber-700 hover:text-amber-100 rounded-md text-base font-medium"
               >
                 Deals
               </a>
               <a
                 href="#"
-                className="block px-3 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-700 rounded-md text-base font-medium"
+                className="block px-3 py-2 text-white hover:bg-amber-700 hover:text-amber-100 rounded-md text-base font-medium"
               >
                 New Arrivals
               </a>

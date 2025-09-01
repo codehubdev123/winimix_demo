@@ -118,7 +118,7 @@ const TopNav = () => {
                     <button
                       key={language.code}
                       onClick={() => handleLanguageSelect(language)}
-                      className={`block w-full text-left px-4 py-2 text-sm hover:bg-amber-300 transition-colors duration-200 ${selectedLanguage === language.code ? "text-amber-700" : "text-gray-700"}`}
+                      className={`block w-full text-left px-4 py-2 text-sm hover:bg-amber-200 transition-colors duration-200 ${selectedLanguage === language.code ? "text-amber-700" : "text-gray-700"}`}
                     >
                       {language.name}
                     </button>
@@ -163,7 +163,7 @@ const TopNav = () => {
                     <button
                       key={country.code}
                       onClick={() => handleCountrySelect(country)}
-                      className={`block w-full text-left px-4 py-2 text-sm hover:bg-amber-300 transition-colors duration-200 ${selectedCountry.code === country.code ? "text-amber-700" : "text-gray-700"}`}
+                      className={`block w-full text-left px-4 py-2 text-sm hover:bg-amber-200 transition-colors duration-200 ${selectedCountry.code === country.code ? "text-amber-700" : "text-gray-700"}`}
                     >
                       <span className="mr-2 rtl:mr-2 rtl:ml-2">
                         {country.flag}

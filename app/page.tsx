@@ -6,6 +6,7 @@ import BrandsSlider from "@/components/BrandsSlider";
 import CategorySlider from "@/components/CategorySlider";
 import TopNav from "@/components/TopNav";
 import Navbar from "@/components/Navbar";
+import NavbarTwo from "@/components/NavbarTwo";
 // import FeaturedProducts from "@/components/FeaturedProducts";
 // import SpecialOffers from "@/components/SpecialOffers";
 // import Testimonials from "@/components/Testimonials";
@@ -19,6 +20,7 @@ export default function Home() {
       {/* <TopBar /> */}
       <TopNav />
       <Navbar />
+      {/* <NavbarTwo /> */}
 
       <AnimationWrapper>{/* <MainSlider /> */}</AnimationWrapper>
 
