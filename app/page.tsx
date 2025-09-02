@@ -11,6 +11,7 @@ import EcommerceSlider from "@/components/EcommerceSlider";
 import ContentBanner from "@/components/ContentBanner";
 import ProductCard from "@/components/ProductCard";
 import ProductCardSingleImage from "@/components/ProductCardSingleImage";
+import Features from "@/components/Features";
 // import FeaturedProducts from "@/components/FeaturedProducts";
 // import SpecialOffers from "@/components/SpecialOffers";
 // import Testimonials from "@/components/Testimonials";
@@ -27,6 +28,7 @@ export default function Home() {
       {/* <NavbarTwo /> */}
 
       <EcommerceSlider />
+      <Features />
       <AnimationWrapper direction="right" delay={2}>
         <CategorySlider />
       </AnimationWrapper>
@@ -47,7 +49,7 @@ export default function Home() {
       </AnimationWrapper>
 
       <AnimationWrapper direction="left" delay={5}>
-        <ProductCardSingleImage />
+        {/* <ProductCardSingleImage /> */}
         {/* <Testimonials /> */}
       </AnimationWrapper>
 

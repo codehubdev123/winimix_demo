@@ -4,6 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
+import Link from "next/link";
 
 const BrandsSlider = () => {
   const swiperRef = useRef(null);
@@ -75,9 +76,22 @@ const BrandsSlider = () => {
   return (
     <div className="w-full py-16 px-4 bg-gray-100">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-center mb-10 text-gray-900">
-          Shop by Brand
-        </h2>
+        <div className="flex justify-between items-center mb-6 px-2">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
+            Shop by Brands
+          </h2>
+          <div className="flex space-x-2 rtl:space-x-reverse">
+            <Link
+              href="/brands"
+              className="text-sm text-amber-600 hover:underline"
+            >
+              All Brands
+            </Link>
+          </div>
+        </div>
+        {/* <h2 className="text-2xl md:text-3xl font-bold text-center mb-10 text-gray-900"> */}
+        {/*   Shop by Brand */}
+        {/* </h2> */}
 
         <Swiper
           modules={[Autoplay, Navigation]}

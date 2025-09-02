@@ -21,7 +21,7 @@ const ProductCard = () => {
   const products = [
     {
       id: 1,
-      name: "Wireless Bluetooth Headphones",
+      name: "Wireless  Headphones",
       price: 89.99,
       originalPrice: 129.99,
       images: [

@@ -5,6 +5,7 @@ import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 
 const CategorySlider = () => {
   const swiperRef = useRef(null);
@@ -65,7 +66,7 @@ const CategorySlider = () => {
       title: "Jewelry",
       subtitle: "Elegant Pieces",
       image:
-        "https://images.unsplash.com/photo-1515562141207-7a88fb7ad5e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "https://media.istockphoto.com/id/1291336646/photo/black-pearl-gold-chain-necklace-on-black-background.jpg?s=2048x2048&w=is&k=20&c=B-pKdQbdn2himuqbOZ_geBQ1yef-OID0q0wdmrxj14I=",
     },
   ];
 
@@ -77,18 +78,24 @@ const CategorySlider = () => {
             Shop by Category
           </h2>
           <div className="flex space-x-2 rtl:space-x-reverse">
-            <button
-              className="custom-prev bg-amber-600 hover:bg-amber-700 text-white p-3 rounded-full transition-colors duration-300"
-              aria-label="Previous categories"
+            <Link
+              href="/categories"
+              className="text-sm text-amber-600 hover:underline"
             >
-              <ChevronLeft size={16} width={20} height={20} />
-            </button>
-            <button
-              className="custom-next bg-amber-600 hover:bg-amber-700 text-white p-3 rounded-full transition-colors duration-300"
-              aria-label="Next categories"
-            >
-              <ChevronRight size={16} width={20} height={20} />
-            </button>
+              All Categories
+            </Link>
+            {/* <button */}
+            {/*   className="custom-prev bg-amber-600 hover:bg-amber-700 text-white p-3 rounded-full transition-colors duration-300" */}
+            {/*   aria-label="Previous categories" */}
+            {/* > */}
+            {/*   <ChevronLeft size={16} width={20} height={20} /> */}
+            {/* </button> */}
+            {/* <button */}
+            {/*   className="custom-next bg-amber-600 hover:bg-amber-700 text-white p-3 rounded-full transition-colors duration-300" */}
+            {/*   aria-label="Next categories" */}
+            {/* > */}
+            {/*   <ChevronRight size={16} width={20} height={20} /> */}
+            {/* </button> */}
           </div>
         </div>
 
