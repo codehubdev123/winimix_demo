@@ -254,7 +254,10 @@ const BrandsListPage = () => {
           ))}
           {brands.map((brand) => (
             <div className="group relative bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-500 p-6 h-40 flex items-center justify-center border border-gray-100 hover:border-amber-200">
-              <div className="absolute top-3 right-3 rtl:left-auto rtl:right-3 bg-amber-600 text-white text-xs font-bold px-2 py-1 rounded-md z-50">
+              <div
+                className="absolute top-3 right-3 rtl:left-auto rtl:right-3 bg-amber-600 text-white text-xs font-bold px-2 py-1 rounded-md z-50"
+                key={brand.id}
+              >
                 20 products
               </div>
               {/* Background effect on hover */}

@@ -13,6 +13,7 @@ import {
   ChevronRight,
   Plus,
 } from "lucide-react";
+import Link from "next/link";
 
 const ProductCard = () => {
   const [favorites, setFavorites] = useState([]);
@@ -310,8 +311,8 @@ const ProductCard = () => {
 
               {/* Product Info */}
               <div className="p-4">
-                <h3 className="text-lg font-semibold text-gray-900 mb-1 group-hover:text-amber-700 transition-colors duration-300">
-                  {product.name}
+                <h3 className="text-lg font-semibold text-gray-900 mb-1 group-hover:text-amber-700 transition-colors duration-300 cursor-pointer">
+                  <Link href="/product"> {product.name}</Link>
                 </h3>
 
                 {/* Rating */}
@@ -335,7 +336,7 @@ const ProductCard = () => {
                 </div>
 
                 {/* Add to Cart Button */}
-                <button className="mt-4 w-full bg-amber-600 hover:bg-amber-700 text-white py-2 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                <button className="mt-4 w-full bg-amber-600 hover:bg-amber-700 text-white py-2 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center cursor-pointer">
                   <ShoppingCart className="w-5 h-5 mr-2" />
                   Add to Cart
                 </button>
