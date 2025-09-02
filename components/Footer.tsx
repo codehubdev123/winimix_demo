@@ -21,11 +21,11 @@ export default function Footer() {
             <div className="flex items-center space-x-2 rtl:space-x-reverse mb-4">
               <div className="bg-white text-amber-600 p-2 rounded-lg">
                 <div className="w-8 h-8 flex items-center justify-center font-bold text-xl">
-                  AS
+                  WM
                 </div>
               </div>
               <div>
-                <h3 className="text-xl font-bold">Auto Spares</h3>
+                <h3 className="text-xl font-bold">WiniMix</h3>
                 <p className="text-sm text-white">
                   Quality Parts for Every Car
                 </p>
