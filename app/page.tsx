@@ -7,6 +7,10 @@ import CategorySlider from "@/components/CategorySlider";
 import TopNav from "@/components/TopNav";
 import Navbar from "@/components/Navbar";
 import NavbarTwo from "@/components/NavbarTwo";
+import EcommerceSlider from "@/components/EcommerceSlider";
+import ContentBanner from "@/components/ContentBanner";
+import ProductCard from "@/components/ProductCard";
+import ProductCardSingleImage from "@/components/ProductCardSingleImage";
 // import FeaturedProducts from "@/components/FeaturedProducts";
 // import SpecialOffers from "@/components/SpecialOffers";
 // import Testimonials from "@/components/Testimonials";
@@ -22,25 +26,28 @@ export default function Home() {
       <Navbar />
       {/* <NavbarTwo /> */}
 
+      <EcommerceSlider />
+      <AnimationWrapper direction="right" delay={2}>
+        <CategorySlider />
+      </AnimationWrapper>
       <AnimationWrapper>{/* <MainSlider /> */}</AnimationWrapper>
 
       <AnimationWrapper direction="left" delay={1}>
         <BrandsSlider />
       </AnimationWrapper>
 
-      <AnimationWrapper direction="right" delay={2}>
-        <CategorySlider />
-      </AnimationWrapper>
-
       <AnimationWrapper direction="up" delay={3}>
         {/* <FeaturedProducts /> */}
+        <ContentBanner />
       </AnimationWrapper>
 
       <AnimationWrapper direction="down" delay={4}>
         {/* <SpecialOffers /> */}
+        <ProductCard />
       </AnimationWrapper>
 
       <AnimationWrapper direction="left" delay={5}>
+        <ProductCardSingleImage />
         {/* <Testimonials /> */}
       </AnimationWrapper>
 

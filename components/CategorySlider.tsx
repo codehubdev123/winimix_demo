@@ -23,7 +23,7 @@ const CategorySlider = () => {
       title: "Fashion",
       subtitle: "Trending Styles",
       image:
-        "https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "https://plus.unsplash.com/premium_photo-1683984171269-04c84ee23234?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
     {
       id: 3,
@@ -44,7 +44,7 @@ const CategorySlider = () => {
       title: "Sports",
       subtitle: "Equipment & Apparel",
       image:
-        "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "https://plus.unsplash.com/premium_photo-1661284917589-d96587cbe886?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
     {
       id: 6,
@@ -70,7 +70,7 @@ const CategorySlider = () => {
   ];
 
   return (
-    <div className="w-full py-8 px-4 bg-gradient-to-b from-gray-50 to-white">
+    <div className="w-full py-16  px-4 bg-gradient-to-b from-gray-50 to-white">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-6 px-2">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900">

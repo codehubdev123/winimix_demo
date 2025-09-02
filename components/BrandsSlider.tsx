@@ -73,7 +73,7 @@ const BrandsSlider = () => {
   ];
 
   return (
-    <div className="w-full py-12 px-4 bg-white">
+    <div className="w-full py-16 px-4 bg-gray-100">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-10 text-gray-900">
           Shop by Brand
