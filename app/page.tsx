@@ -23,8 +23,8 @@ export default function Home() {
   return (
     <div className="bg-gray-50" dir="ltr">
       {/* <TopBar /> */}
-      <TopNav />
-      <Navbar />
+      {/* <TopNav /> */}
+      {/* <Navbar /> */}
       {/* <NavbarTwo /> */}
 
       <EcommerceSlider />

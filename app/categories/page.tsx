@@ -105,7 +105,7 @@ const CategoryListPage = () => {
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">
             All Categories
           </h1>
-          <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto">
+          <p className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto">
             Discover our wide range of products organized by category
           </p>
         </div>
@@ -130,7 +130,7 @@ const CategoryListPage = () => {
               {breadcrumbItems.map((item, index) => (
                 <li key={index}>
                   <div className="flex items-center">
-                    <ChevronLeft className="w-4 h-4 text-gray-400 mx-2 rtl:rotate-180" />
+                    <ChevronRight className="w-4 h-4 text-gray-400 mx-2 rtl:rotate-180" />
                     {index === breadcrumbItems.length - 1 ? (
                       <span className="text-sm font-medium text-amber-600">
                         {item.label}
@@ -175,7 +175,7 @@ const CategoryListPage = () => {
               className="relative group overflow-hidden rounded-xl shadow-md hover:shadow-lg h-48 cursor-pointer bg-white transition-all duration-300"
               key={category.id}
             >
-              <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 bg-white/90 text-gray-800 text-xs font-bold px-2 py-1 rounded-md z-50">
+              <div className="absolute top-3 right-3 rtl:left-auto rtl:right-3 bg-white/80 text-gray-800 text-xs font-bold px-2 py-1 rounded-md z-50">
                 {category.productCount} products
               </div>
               {/* Background Image with Overlay */}
@@ -203,7 +203,7 @@ const CategoryListPage = () => {
               className="relative group overflow-hidden rounded-xl shadow-md hover:shadow-lg h-48 cursor-pointer bg-white transition-all duration-300"
               key={category.id}
             >
-              <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 bg-white/90 text-gray-800 text-xs font-bold px-2 py-1 rounded-md z-50">
+              <div className="absolute top-3 right-3 rtl:left-auto rtl:right-3 bg-white/80 text-gray-800 text-xs font-bold px-2 py-1 rounded-md z-50">
                 {category.productCount} products
               </div>
               {/* Background Image with Overlay */}
@@ -231,7 +231,7 @@ const CategoryListPage = () => {
               className="relative group overflow-hidden rounded-xl shadow-md hover:shadow-lg h-48 cursor-pointer bg-white transition-all duration-300"
               key={category.id}
             >
-              <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 bg-white/90 text-gray-800 text-xs font-bold px-2 py-1 rounded-md z-50">
+              <div className="absolute top-3 right-3 rtl:left-auto rtl:right-3 bg-white/80 text-gray-800 text-xs font-bold px-2 py-1 rounded-md z-50">
                 {category.productCount} products
               </div>
               {/* Background Image with Overlay */}
@@ -259,7 +259,7 @@ const CategoryListPage = () => {
               className="relative group overflow-hidden rounded-xl shadow-md hover:shadow-lg h-48 cursor-pointer bg-white transition-all duration-300"
               key={category.id}
             >
-              <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 bg-white/90 text-gray-800 text-xs font-bold px-2 py-1 rounded-md z-50">
+              <div className="absolute top-3 right-3 rtl:left-auto rtl:right-3 bg-white/80 text-gray-800 text-xs font-bold px-2 py-1 rounded-md z-50">
                 {category.productCount} products
               </div>
               {/* Background Image with Overlay */}
@@ -287,7 +287,7 @@ const CategoryListPage = () => {
               className="relative group overflow-hidden rounded-xl shadow-md hover:shadow-lg h-48 cursor-pointer bg-white transition-all duration-300"
               key={category.id}
             >
-              <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 bg-white/90 text-gray-800 text-xs font-bold px-2 py-1 rounded-md z-50">
+              <div className="absolute top-3 right-3 rtl:left-auto rtl:right-3 bg-white/80 text-gray-800 text-xs font-bold px-2 py-1 rounded-md z-50">
                 {category.productCount} products
               </div>
               {/* Background Image with Overlay */}

@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { Inter, Tajawal } from "next/font/google";
 import "./globals.css";
+import { LanguageProvider } from "@/contexts/language-context";
+import { CartProvider } from "@/contexts/cart-context";
+import Navbar from "@/components/Navbar";
+import TopNav from "@/components/TopNav";
+import Footer from "@/components/Footer";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,7 +32,14 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="ltr">
       <body className={`${tajawal.variable} ${inter.variable}`}>
-        {children}
+        <LanguageProvider>
+          <CartProvider>
+            <TopNav />
+            <Navbar />
+            {children}
+            <Footer />
+          </CartProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

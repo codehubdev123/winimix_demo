@@ -12,12 +12,17 @@ import {
   ShoppingCart,
   ChevronLeft,
   ChevronRight,
+  Plus,
 } from "lucide-react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import Banner from "@/components/Banner";
+import Breadcrumb from "@/components/Breadcrumb";
+import Link from "next/link";
 
 const ProductListPage = () => {
+  const [favorites, setFavorites] = useState([]);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [selectedBrands, setSelectedBrands] = useState([]);
@@ -30,11 +35,18 @@ const ProductListPage = () => {
     rating: true,
   });
 
+  const toggleFavorite = (productId) => {
+    if (favorites.includes(productId)) {
+      setFavorites(favorites.filter((id) => id !== productId));
+    } else {
+      setFavorites([...favorites, productId]);
+    }
+  };
   // Sample product data with multiple images
   const products = [
     {
       id: 1,
-      name: "Wireless Bluetooth Headphones",
+      name: "Wireless Headphones",
       price: 89.99,
       originalPrice: 129.99,
       images: [
@@ -128,9 +140,9 @@ const ProductListPage = () => {
       price: 129.99,
       originalPrice: 149.99,
       images: [
-        "https://images.unsplash.com/photo-158900307798极-894e133dabab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-        "https://images.unsplash.com/photo-1589003077984-894e133dabab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-        "https://images.unsplash.com/photo-1589003077984-894e133dabab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+        "https://images.unsplash.com/photo-1589003077984-894e133dabab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwa极0by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+        "https://images.unsplash.com/photo-1589003077984-894e133dabab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwa极0by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+        "https://images.unsplash.com/photo-1589003077984-894e133dabab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwa极0by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
       ],
       rating: 4.7,
       reviews: 201,
@@ -164,7 +176,7 @@ const ProductListPage = () => {
       price: 59.99,
       originalPrice: 79.99,
       images: [
-        "https://images.unsplash.com/photo-1576243345690-4e4b极b63288?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+        "https://images.unsplash.com/photo-1576243345690-4e4b79b63288?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1576243345690-4e4b79b63288?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
         "https://images.unsplash.com/photo-1576243345690-4e4b79b63288?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
       ],
@@ -225,15 +237,17 @@ const ProductListPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-50" dir="ltr">
+      <Banner title={"All Products"} />
+      <Breadcrumb />
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-2xl font-bold text-gray-900">Products</h1>
-          <p className="text-gray-600 mt-1">
-            Showing {products.length} products
-          </p>
-        </div>
-      </div>
+      {/* <div className="bg-white border-b border-gray-200 py-4"> */}
+      {/*   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> */}
+      {/*     <h1 className="text-2xl font-bold text-gray-900">Products</h1> */}
+      {/*     <p className="text-gray-600 mt-1"> */}
+      {/*       Showing {products.length} products */}
+      {/*     </p> */}
+      {/*   </div> */}
+      {/* </div> */}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex flex-col md:flex-row gap-6">
@@ -426,116 +440,128 @@ const ProductListPage = () => {
               {products.map((product) => (
                 <div
                   key={product.id}
-                  className="bg-white rounded-xl shadow-md overflow-hidden group transition-all duration-500 hover:shadow-xl hover:-translate-y-1"
+                  className="bg-white rounded-xl shadow-md overflow-hidden group transition-all duration-500 hover:shadow-xl hover:-translate-y-2"
                 >
-                  {/* Product Image Slider */}
-                  <div className="relative h-60 overflow-hidden">
-                    <Swiper
-                      modules={[Navigation, Pagination, Autoplay]}
-                      spaceBetween={0}
-                      slidesPerView={1}
-                      navigation={{
-                        nextEl: `.next-${product.id}`,
-                        prevEl: `.prev-${product.id}`,
-                      }}
-                      pagination={{
-                        clickable: true,
-                        el: `.pagination-${product.id}`,
-                      }}
-                      loop={true}
-                      className="h-full"
-                    >
-                      {product.images.map((image, index) => (
-                        <SwiperSlide key={index}>
-                          <img
-                            src={image}
-                            alt={`${product.name} - View ${index + 1}`}
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                          />
-                        </SwiperSlide>
-                      ))}
-                    </Swiper>
-
-                    {/* Custom Navigation Arrows */}
+                  {/* Product Image Container with Swiper Slider */}
+                  <div className="relative overflow-hidden">
+                    {/* Favorite Icon */}
                     <button
-                      className={`prev-${product.id} absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-1 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100 z-10`}
+                      onClick={() => toggleFavorite(product.id)}
+                      className={`absolute top-3 right-3 z-10 p-2 rounded-full transition-all duration-300 ${
+                        favorites.includes(product.id)
+                          ? "bg-rose-100 text-rose-500"
+                          : "bg-white/80 text-gray-500 hover:bg-rose-100 hover:text-rose-500"
+                      }`}
+                      aria-label="Add to favorites"
                     >
-                      <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
-                    </button>
-                    <button
-                      className={`next-${product.id} absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-1 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100 z-10`}
-                    >
-                      <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+                      <Heart
+                        className={`w-5 h-5 ${favorites.includes(product.id) ? "fill-current" : ""}`}
+                        size={20}
+                      />
                     </button>
 
-                    {/* Custom Pagination */}
-                    <div
-                      className={`pagination-${product.id} absolute bottom-2 left-0 right-0 flex justify-center space-x-1 rtl:space-x-reverse z-10`}
-                    ></div>
-
-                    {/* Product Badges */}
-                    {product.discount > 0 && (
-                      <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 bg-amber-600 text-white text-xs font-bold px-2 py-1 rounded-md">
+                    {/* Discount Badge */}
+                    {product.discount && (
+                      <div className="absolute top-3 left-3 bg-amber-600 text-white text-xs font-bold px-2 py-1 rounded-md z-10">
                         {product.discount}% OFF
                       </div>
                     )}
+
+                    {/* New Badge */}
                     {product.isNew && (
-                      <div className="absolute top-3 right-3 rtl:right-auto rtl:left-3 bg-emerald-600 text-white text-xs font-bold px-2 py-1 rounded-md">
+                      <div className="absolute top-12 left-3 bg-emerald-600 text-white text-xs font-bold px-2 py-1 rounded-md z-10">
                         NEW
                       </div>
                     )}
-                    {!product.inStock && (
-                      <div className="absolute top-12 left-3 rtl:left-auto rtl:right-3 bg-gray-600 text-white text-xs font-bold px-2 py-1 rounded-md">
-                        OUT OF STOCK
-                      </div>
-                    )}
 
-                    {/* Favorite Button */}
-                    <button className="absolute top-3 right-3 rtl:right-auto rtl:left-3 bg-white/80 hover:bg-rose-100 text-gray-500 hover:text-rose-500 p-2 rounded-full transition-colors duration-300 z-10">
-                      <Heart className="w-4 h-4" />
-                    </button>
+                    {/* Product Image Slider */}
+                    <div className="h-60 overflow-hidden">
+                      <Swiper
+                        modules={[Navigation, Pagination, Autoplay]}
+                        spaceBetween={0}
+                        slidesPerView={1}
+                        navigation={{
+                          nextEl: `.next-${product.id}`,
+                          prevEl: `.prev-${product.id}`,
+                        }}
+                        pagination={{
+                          clickable: true,
+                          el: `.pagination-${product.id}`,
+                        }}
+                        loop={true}
+                        className="h-full"
+                      >
+                        {product.images.map((image, index) => (
+                          <SwiperSlide key={index}>
+                            <img
+                              src={image}
+                              alt={`${product.name} - View ${index + 1}`}
+                              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                            />
+                          </SwiperSlide>
+                        ))}
+                      </Swiper>
+
+                      {/* Custom Navigation Arrows */}
+                      <button
+                        className={`prev-${product.id} absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-1 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100 z-10`}
+                      >
+                        <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+                      </button>
+                      <button
+                        className={`next-${product.id} absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-1 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100 z-10`}
+                      >
+                        <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
+                      </button>
+
+                      {/* Custom Pagination */}
+                      <div
+                        className={`pagination-${product.id} absolute bottom-2 left-0 right-0 flex justify-center space-x-1 rtl:space-x-reverse z-10`}
+                      ></div>
+                    </div>
+
+                    {/* Quick Add to Cart Button */}
+                    <div className="absolute bottom-0 left-0 right-0 bg-black/70 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                      <button className="w-full py-3 text-sm font-medium flex items-center justify-center">
+                        <Plus className="w-4 h-4 mr-2" />
+                        Quick Add to Cart
+                      </button>
+                    </div>
                   </div>
 
                   {/* Product Info */}
                   <div className="p-4">
-                    <div className="flex justify-between items-start mb-2">
-                      <h3 className="text-lg font-bold text-gray-900 group-hover:text-amber-700 transition-colors duration-300">
-                        {product.name}
-                      </h3>
-                      <div className="flex items-center text-sm text-gray-500">
-                        <Star className="w-4 h-4 text-amber-400 fill-current mr-1" />
-                        {product.rating}
+                    <h3 className="text-lg font-semibold text-gray-900 mb-1 group-hover:text-amber-700 transition-colors duration-300">
+                      <Link href="/product">{product.name}</Link>
+                    </h3>
+
+                    {/* Rating */}
+                    <div className="flex items-center mb-2">
+                      <div className="flex mr-2">
+                        {renderStars(product.rating)}
                       </div>
+                      <span className="text-xs text-gray-500">
+                        ({product.reviews})
+                      </span>
                     </div>
 
-                    <p className="text-sm text-gray-600 mb-3">
-                      {product.brand}
-                    </p>
-
-                    <div className="flex items-center justify-between mt-4">
-                      <div className="flex items-center">
-                        <span className="text-xl font-bold text-amber-700">
-                          ${product.price}
+                    {/* Price */}
+                    <div className="flex items-center mt-3">
+                      <span className="text-xl font-bold text-amber-700">
+                        ${product.price}
+                      </span>
+                      {product.originalPrice && (
+                        <span className="text-sm text-gray-500 line-through ml-2">
+                          ${product.originalPrice}
                         </span>
-                        {product.originalPrice > product.price && (
-                          <span className="text-sm text-gray-500 line-through ml-2">
-                            ${product.originalPrice}
-                          </span>
-                        )}
-                      </div>
-
-                      <button
-                        disabled={!product.inStock}
-                        className={`flex items-center py-2 px-3 rounded-lg transition-colors duration-300 ${
-                          product.inStock
-                            ? "bg-amber-600 hover:bg-amber-700 text-white"
-                            : "bg-gray-300 text-gray-500 cursor-not-allowed"
-                        }`}
-                      >
-                        <ShoppingCart className="w-4 h-4 mr-1" />
-                        Add
-                      </button>
+                      )}
                     </div>
+
+                    {/* Add to Cart Button */}
+                    <button className="mt-4 w-full bg-amber-600 hover:bg-amber-700 text-white py-2 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                      <ShoppingCart className="w-5 h-5 mr-2" />
+                      Add to Cart
+                    </button>
                   </div>
                 </div>
               ))}
